@@ -1,0 +1,22 @@
+#!/bin/sh
+
+xrandr \
+    --output HDMI-1 --mode 1440x900 --rate 75 \
+    --output HDMI-2 --mode 1920x1080 --rate 100 --primary
+
+pkill -x sxhkd
+sxhkd &
+
+pkill -x polybar
+polybar &
+
+xset r rate 330 25 &
+
+bspc monitor HDMI-1 -d 3
+bspc monitor HDMI-2 -d 1 2
+
+bspc config window_gap 0
+bspc config border_width 3
+
+bspc rule -a "*" monitor=HDMI-2
+

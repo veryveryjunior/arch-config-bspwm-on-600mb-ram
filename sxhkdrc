@@ -1,0 +1,69 @@
+#Приложения
+super + Return
+    alacritty
+
+super + q
+    bspc node -c
+
+super + r
+    bspc wm -r
+
+super + shift + s
+    maim -s | xclip -selection clipboard -t image/png
+
+super + space
+    setxkbmap -layout us,ru -variant ,winkeys -option grp:win_space_toggle
+
+alt + space
+    rofi -show
+
+#Управление фокусом
+super + j
+    bspc node -f west
+
+super + k
+    bspc node -f south
+
+super + l
+    bspc node -f north
+
+super + semicolon
+    bspc node -f east
+
+#Перемещение окон
+super + shift + j
+    bspc node -s west
+
+super + shift + k
+    bspc node -s south
+
+super + shift + l
+    bspc node -s north
+
+super + shift + semicolon
+    bspc node -s east
+
+#Перемещение между мониторами
+super + ctrl + semicolon
+    bspc node -m HDMI-2 --follow
+
+super + ctrl + j
+    bspc node -m HDMI-1 --follow
+
+#Переключение рабочих столов
+super + 1
+    bspc desktop -f 1
+
+super + 2
+    bspc desktop -f 2
+
+super + shift + 1
+    bspc node -d 1 --follow
+
+super + shift + 2
+    bspc node -d 2 --follow
+
+# Изменение размера плиток
+super + alt + {j,k,l,semicolon}
+    bspc node -z {left -20 0,bottom 0 20,top 0 -20,right 20 0}
+
